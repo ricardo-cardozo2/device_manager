@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: device_manager
+      MYSQL_USER: dev
+      MYSQL_PASSWORD: dev
+    ports:
+      - '3307:3306'
+    command: --default-authentication-plugin=mysql_native_password
+  adminer:
+    image: adminer
+    restart: unless-stopped
+    ports:
+      - '8080:8080'
